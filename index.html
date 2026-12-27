@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bahubali's Kitchen — Multi Cuisine Restaurant | Nellore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0E0D0C',
+            stone: '#161412',
+            hairline: '#26221E',
+            brass: '#C9A96E',
+            parchment: '#E6DCCB',
+            cream: '#F2EDE4',
+            muted: '#A8A095',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0E0D0C;
+      color: #F2EDE4;
+      font-family: 'Inter', sans-serif;
+    }
+    .map-dark {
+      filter: grayscale(100%) invert(92%) contrast(90%);
+    }
+    .modal-backdrop {
+      background: rgba(14, 13, 12, 0.85);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brass selection:text-obsidian pb-20 md:pb-0">
+
+  <!-- Sticky Header -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3.5 group shrink-0">
+        <!-- Place logo.png in the same folder as index.html -->
+        <div class="w-11 h-11 aspect-square shrink-0 rounded-full overflow-hidden border border-brass/50 bg-stone flex items-center justify-center">
+          <img
+            src="logo.png"
+            alt="Bahubali's Kitchen Logo"
+            class="w-full h-full object-cover object-center"
+            data-logo-img
+          />
+          <span data-logo-fallback class="hidden w-full h-full items-center justify-center font-display text-xs font-bold text-brass">BK</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display text-sm sm:text-base font-semibold tracking-[0.14em] text-cream group-hover:text-brass transition-colors whitespace-nowrap">
+            BAHUBALI'S KITCHEN
+          </span>
+          <span class="hidden sm:block text-[10px] tracking-[0.2em] uppercase text-muted">
+            Multi Cuisine Restaurant
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 lg:gap-10 text-xs tracking-[0.16em] uppercase text-muted">
+        <a href="#experience" class="hover:text-cream transition-colors">Experience</a>
+        <button type="button" onclick="openMenuModal()" class="hover:text-cream transition-colors uppercase">Menu</button>
+        <a href="#hours" class="hover:text-cream transition-colors">Hours</a>
+        <a href="#visit" class="hover:text-cream transition-colors">Visit</a>
+      </nav>
+
+      <a href="tel:+919492317888" class="hidden sm:inline-flex shrink-0 items-center justify-center px-6 py-2.5 rounded-full bg-brass text-obsidian text-xs font-semibold tracking-widest uppercase hover:bg-cream transition-colors">
+        Call Now
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. Asymmetric Hero Band (Obsidian) -->
+  <section class="relative bg-obsidian pt-28 pb-16 lg:pt-32 lg:pb-20 lg:min-h-[84vh] flex items-center overflow-hidden">
+    <div class="max-w-7xl mx-auto w-full px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <!-- Left Column -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-brass font-medium">
+          Ramji Nagar &middot; Nellore
+        </p>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-6xl font-semibold leading-[1.12] text-cream tracking-wide">
+          Royal Dining,<br />Thoughtfully Served
+        </h1>
+        <p class="text-sm sm:text-base text-muted max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          Experience grand multi-cuisine flavors and warm hospitality in the heart of Nellore — crafted for family feasts, casual dinners, and effortless takeaway.
+        </p>
+
+        <!-- Live IST Status Pill -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-hairline bg-stone text-xs">
+          <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="statusText" class="text-cream font-medium">Checking status...</span>
+          <span class="text-muted">&middot; 11:00 AM – 10:30 PM</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <button type="button" onclick="openMenuModal()" class="px-8 py-3.5 rounded-full bg-brass text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-cream transition-colors">
+            View Menu
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bahubali+Restaurant+CXRV+62X+Ramji+Nagar+Nellore+Andhra+Pradesh+524003" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-full border border-brass/50 text-cream text-xs font-semibold uppercase tracking-widest hover:border-brass hover:text-brass transition-colors">
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Circular Logo -->
+      <div class="lg:col-span-5 flex justify-center lg:justify-end">
+        <div class="relative p-3.5 rounded-full border border-brass/35 bg-stone shadow-[0_30px_80px_-20px_rgba(201,169,110,0.22)]">
+          <div class="w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 xl:w-[22rem] xl:h-[22rem] aspect-square shrink-0 rounded-full overflow-hidden bg-obsidian flex items-center justify-center">
+            <img
+              src="logo.png"
+              alt="Bahubali's Kitchen Multi Cuisine Restaurant Logo"
+              class="w-full h-full object-cover object-center"
+              data-logo-img
+            />
+            <div data-logo-fallback class="hidden w-full h-full flex-col items-center justify-center text-center p-6 border border-brass/20 rounded-full">
+              <span class="font-display text-4xl font-bold text-brass tracking-widest">BK</span>
+              <span class="text-xs uppercase tracking-[0.2em] text-muted mt-2">Bahubali's Kitchen</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Warm Parchment Band (#E6DCCB) -->
+  <section id="experience" class="bg-parchment text-obsidian py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div class="lg:col-span-4 space-y-4">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-obsidian/70 font-semibold">The Experience</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-tight text-obsidian">
+          Served Your Way, Every Day
+        </h2>
+        <p class="text-sm sm:text-[15px] text-obsidian/80 leading-relaxed">
+          Whether you are gathering around a table at Bahubali's Kitchen or enjoying a meal at home, we keep service quick, warm, and consistent.
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 grid sm:grid-cols-3 gap-5 lg:gap-6">
+        <div class="bg-obsidian text-cream rounded-2xl p-7 border-t-4 border-brass flex flex-col justify-between min-h-[220px]">
+          <span class="font-display text-brass text-xl">01</span>
+          <div>
+            <h3 class="font-display text-lg font-semibold mb-2">Dine-In</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed">
+              Comfortable seating ideal for families, friends, and celebratory dinners in Ramji Nagar.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-obsidian text-cream rounded-2xl p-7 border-t-4 border-brass flex flex-col justify-between min-h-[220px]">
+          <span class="font-display text-brass text-xl">02</span>
+          <div>
+            <h3 class="font-display text-lg font-semibold mb-2">Takeaway</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed">
+              Call ahead and pick up freshly packed multi-cuisine dishes straight from our kitchen.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-obsidian text-cream rounded-2xl p-7 border-t-4 border-brass flex flex-col justify-between min-h-[220px]">
+          <span class="font-display text-brass text-xl">03</span>
+          <div>
+            <h3 class="font-display text-lg font-semibold mb-2">No-Contact Delivery</h3>
+            <p class="text-xs sm:text-[13px] text-muted leading-relaxed">
+              Safe, hygienic doorstep delivery so you can enjoy restaurant favorites at home.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Crisp Cream Band (#F2EDE4) -->
+  <section id="hours" class="bg-cream text-obsidian pt-20 lg:pt-28 pb-16 lg:pb-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid md:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="space-y-6">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-obsidian/70 font-semibold">Hours &amp; Dining</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-obsidian">Plan Your Visit</h2>
+
+        <div class="divide-y divide-obsidian/15 border-y border-obsidian/15 text-sm sm:text-[15px]">
+          <div class="py-4 flex justify-between gap-4">
+            <span class="text-obsidian/70">Opening Hours</span>
+            <span class="font-semibold text-obsidian text-right">11:00 AM – 10:30 PM Daily</span>
+          </div>
+          <div class="py-4 flex justify-between gap-4">
+            <span class="text-obsidian/70">Average Cost</span>
+            <span class="font-semibold text-obsidian text-right">₹400–600 per person</span>
+          </div>
+          <div class="py-4 flex justify-between items-center gap-4">
+            <span class="text-obsidian/70">Phone</span>
+            <div class="flex items-center gap-3">
+              <a href="tel:+919492317888" class="font-semibold text-obsidian hover:underline">094923 17888</a>
+              <button type="button" onclick="copyPhone(this)" class="px-3 py-1 rounded bg-obsidian text-cream text-[11px] uppercase tracking-wider hover:bg-brass hover:text-obsidian transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="md:pl-12 lg:pl-16 md:border-l border-obsidian/15 space-y-5">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-obsidian/70 font-semibold">Multi Cuisine Menu</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-obsidian">Explore Our Menu</h2>
+        <p class="text-sm sm:text-[15px] text-obsidian/80 leading-relaxed max-w-md">
+          Our full menu of starters, biryanis, curries, and family specials is available on request. Tap below to open the digital menu viewer.
+        </p>
+        <div class="pt-3">
+          <button type="button" onclick="openMenuModal()" class="px-8 py-3.5 rounded-full bg-obsidian text-cream text-xs font-semibold uppercase tracking-widest hover:bg-brass hover:text-obsidian transition-colors">
+            View Menu
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Width Organic SVG Wave Divider -->
+  <div class="bg-cream w-full overflow-hidden leading-none -mb-px">
+    <svg
+      viewBox="0 0 1440 90"
+      preserveAspectRatio="none"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      class="block w-full h-14 sm:h-20 lg:h-24"
+    >
+      <path d="M0 45C240 95 480 0 720 40C960 80 1200 10 1440 48V90H0V45Z" fill="#0E0D0C" />
+    </svg>
+  </div>
+
+  <!-- 4. Visit & Map Band (Obsidian) -->
+  <section id="visit" class="bg-obsidian py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="text-[11px] uppercase tracking-[0.28em] text-brass font-medium">Find Us</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-cream">
+          Bahubali's Kitchen
+        </h2>
+        <p class="text-sm sm:text-[15px] text-muted leading-relaxed">
+          CXRV+62X, Ramji Nagar,<br />
+          Nellore, Andhra Pradesh 524003
+        </p>
+        <div class="flex flex-wrap gap-3.5 pt-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=Bahubali+Restaurant+CXRV+62X+Ramji+Nagar+Nellore+Andhra+Pradesh+524003" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-brass text-obsidian text-xs font-semibold uppercase tracking-widest hover:bg-cream transition-colors">
+            Open in Google Maps
+          </a>
+          <a href="https://wa.me/919492317888" target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-hairline text-cream text-xs font-semibold uppercase tracking-widest hover:border-brass hover:text-brass transition-colors">
+            WhatsApp Us
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="rounded-2xl overflow-hidden border border-hairline bg-stone h-80 sm:h-96 lg:h-[420px]">
+          <iframe
+            title="Bahubali's Kitchen Location"
+            class="w-full h-full map-dark border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=CXRV%2B62X%2C%20Ramji%20Nagar%2C%20Nellore%2C%20Andhra%20Pradesh%20524003&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-obsidian border-t border-hairline py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <p class="font-display tracking-[0.14em] text-cream uppercase">
+        Bahubali's Kitchen — Multi Cuisine Restaurant
+      </p>
+      <p>Ramji Nagar, Nellore &middot; &copy; 2026</p>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Bar -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian/90 backdrop-blur-md border-t border-hairline px-3 py-2.5">
+    <div class="grid grid-cols-3 gap-2">
+      <a href="tel:+919492317888" class="py-2.5 rounded-xl bg-brass text-obsidian text-center text-xs font-semibold uppercase tracking-wider">
+        Call
+      </a>
+      <a href="https://wa.me/919492317888" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-stone border border-hairline text-cream text-center text-xs font-semibold uppercase tracking-wider">
+        WhatsApp
+      </a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bahubali+Restaurant+CXRV+62X+Ramji+Nagar+Nellore+Andhra+Pradesh+524003" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-stone border border-hairline text-cream text-center text-xs font-semibold uppercase tracking-wider">
+        Directions
+      </a>
+    </div>
+  </div>
+
+  <!-- Dedicated Menu Modal -->
+  <div id="menuModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="menuModalTitle">
+    <div class="relative w-full max-w-lg rounded-2xl bg-stone border border-brass/30 p-7 sm:p-9 text-center shadow-2xl">
+      <button type="button" onclick="closeMenuModal()" aria-label="Close menu" class="absolute top-4 right-4 w-9 h-9 rounded-full border border-hairline text-muted hover:text-cream hover:border-brass transition-colors text-lg leading-none">
+        &times;
+      </button>
+
+      <p class="text-[11px] uppercase tracking-[0.25em] text-brass mb-2">Bahubali's Kitchen</p>
+      <h3 id="menuModalTitle" class="font-display text-2xl sm:text-3xl font-semibold text-cream mb-4">
+        Our Menu
+      </h3>
+
+      <!-- ADD MENU ITEMS, MENU IMAGE, OR PDF LINK HERE -->
+      <div class="py-8 px-5 my-4 rounded-xl border border-dashed border-hairline bg-obsidian/60">
+        <p class="text-sm text-cream font-medium mb-1">Menu coming soon</p>
+        <p class="text-xs text-muted leading-relaxed">
+          Contact us directly on phone or WhatsApp for today's specials and full multi-cuisine menu.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <a href="tel:+919492317888" class="px-6 py-2.5 rounded-full bg-brass text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-cream transition-colors">
+          Call Now
+        </a>
+        <a href="https://wa.me/919492317888" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full border border-hairline text-cream text-xs font-semibold uppercase tracking-wider hover:border-brass hover:text-brass transition-colors">
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Logo fallback handling
+    document.querySelectorAll('[data-logo-img]').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.classList.add('hidden');
+        const fallback = img.parentElement?.querySelector('[data-logo-fallback]');
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      });
+    });
+
+    // Header scroll frosted effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        navbar.classList.add('bg-obsidian/90', 'backdrop-blur-md', 'border-hairline');
+      } else {
+        navbar.classList.remove('bg-obsidian/90', 'backdrop-blur-md', 'border-hairline');
+      }
+    });
+
+    // Live IST Status (11:00 AM – 10:30 PM)
+    function updateISTStatus() {
+      const now = new Date();
+      const istTime = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+      const minutes = istTime.getHours() * 60 + istTime.getMinutes();
+      const openMin = 11 * 60;
+      const closeSoonMin = 21 * 60 + 45;
+      const closeMin = 22 * 60 + 30;
+
+      const dot = document.getElementById('statusDot');
+      const text = document.getElementById('statusText');
+
+      if (minutes >= openMin && minutes < closeSoonMin) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        text.textContent = 'Open Now';
+      } else if (minutes >= closeSoonMin && minutes < closeMin) {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        text.textContent = 'Closes Soon';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-400';
+        text.textContent = 'Closed';
+      }
+    }
+    updateISTStatus();
+
+    // Copy phone number with fallback
+    async function copyPhone(btn) {
+      const phone = '094923 17888';
+      const original = btn.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(phone);
+        } else {
+          const input = document.createElement('input');
+          input.value = phone;
+          document.body.appendChild(input);
+          input.select();
+          document.execCommand('copy');
+          document.body.removeChild(input);
+        }
+        btn.textContent = 'Copied!';
+      } catch {
+        btn.textContent = phone;
+      }
+      setTimeout(() => { btn.textContent = original; }, 1800);
+    }
+
+    // Menu modal controls
+    const menuModal = document.getElementById('menuModal');
+    function openMenuModal() {
+      menuModal.classList.remove('hidden');
+      menuModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+    function closeMenuModal() {
+      menuModal.classList.add('hidden');
+      menuModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+    menuModal.addEventListener('click', (e) => {
+      if (e.target === menuModal) closeMenuModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menuModal.classList.contains('hidden')) closeMenuModal();
+    });
+  </script>
+</body>
+</html>
